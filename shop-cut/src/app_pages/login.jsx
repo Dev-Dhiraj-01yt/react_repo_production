@@ -1,61 +1,35 @@
 import { useState, useRef, useEffect } from "react";
 
 export const Login = () => {
-  const [formData, setFormData] = useState({
-    username: "",
-    email: "",
-    phoneNo: "",
-    password: "",
-  });
-
-  const [loginForm, setLoginForm] = useState({
-    username: "",
-    email: "",
-    password: "",
-  });
+  const [formData, setFormData] = useState({});
 
   // varibles
   const [user, setUser] = useState("");
   const [phone, setPhone] = useState("");
   const [eMail, setEmail] = useState("");
   const [pass, setPass] = useState("");
-  // const [Isloading, setIsLoading] = useState(false);
-  // const [successMessage, setSuccessMessage] = useState(null);
-  // const [errorMessage, setErrorMessage] = useState(null);
   const [isLoginMode, setIsLoginMode] = useState(false);
+  const [Isloading, setIsLoading] = useState(false);
+  {
+    /* 
 
-  // dom elements
-  // const registerMod = useRef(null);
-  // const backToggleBar = useRef(null);
-  // const username = useRef(null);
-  // const email = useRef(null);
-  // const password = useRef(null);
+   const [successMessage, setSuccessMessage] = useState(null);
+   const [errorMessage, setErrorMessage] = useState(null);
 
-  // registering porocess
-  const reisterORlogin = ({ user, eMail, pass, phone }) => {
-    if (isLoginMode) {
-      if (eMail)
-        setLoginForm({
-          email: eMail,
-          password: pass,
-        });
-      if (user) {
-        setLoginForm({
-          username: user,
-          password: pass,
-        });
-      }
-    }
-    if (user, eMail, pass, phone) {
-      setFormData({
-        username: user,
-        phoneNo: phone,
-        email: eMail,
-        password: pass,
-      });
-    }
+   dom elements
+   const registerMod = useRef(null);
+   const backToggleBar = useRef(null);
+   const username = useRef(null);
+   const email = useRef(null);
+   const password = useRef(null);
+   */
+  }
+  const makeData = (event) => {
+    const { name, value } = event.target;
+    setFormData((prev) => {
+      ({ ...prev, [name]: value, });
+    });
   };
-
 
   return (
     <div
@@ -90,7 +64,7 @@ export const Login = () => {
 
           <button
             type="button"
-            className="text-sm h-full w-[49%] pt-2 pb-2 pl-5 pr-5 z-1 text-lg text-(--saffron)"
+            className="text-sm h-full w-[49%] pt-2.5 pb-2.5 pl-5 pr-5 z-1 text-lg text-(--saffron)"
             onClick={() => {
               setIsLoginMode(false);
             }}
@@ -99,7 +73,7 @@ export const Login = () => {
           </button>
           <button
             type="button"
-            className="text-sm h-full w-[49%] pt-2 pb-2 pl-4 pr-4 z-1 text-lg text-(--saffron)"
+            className="text-sm h-full w-[49%] pt-2.5 pb-2.5 pl-4 pr-4 z-1 text-lg text-(--saffron)"
             onClick={() => {
               setIsLoginMode(true);
             }}
@@ -109,173 +83,123 @@ export const Login = () => {
         </div>
       </section>
       <div
-        id="registarion"
-        className={`h-full w-full ${isLoginMode ? "opacity-0 hidden" : "opacity-100 flex justify-center items-center flex-col"}`}
+        id="Form_div"
+        className="h-full w-full flex justify-center items-center flex-col"
       >
-        <section className="progressBar w-full bg-(--cream-light) pl-5 pr-5  border-t border-b border-(--input-border) flex nowrap shrink-0 justify-between items-center pt-2 pb-2 shadow-lg">
-          <span className="level1 flex nowrap shrink-0 justify-center items-center gap-0.5">
-            <div className="h-1.5 w-1.5 border border-yellow-500 rounded-full bg-yellow-500"></div>
-            <p className="text-[7px] font-Inter weight-300">1.Details</p>
-          </span>
+        {!isLoginMode ? (
+          <section className="progressBar w-full bg-(--cream-light) pl-5 pr-5  border-t border-b border-(--input-border) flex nowrap shrink-0 justify-between items-center pt-2 pb-2 shadow-lg">
+            <span className="level1 flex nowrap shrink-0 justify-center items-center gap-0.5">
+              <div className="h-1.5 w-1.5 border border-yellow-500 rounded-full bg-yellow-500"></div>
+              <p className="text-[7px] font-Inter weight-300">1.Details</p>
+            </span>
 
-          {/* bg empty here */}
-
-          <div className="h-1 w-10 bg-() rounded-full border-[0.1px] border-(--forest)"></div>
-          <span className="level2 flex nowrap shrink-0 justify-center items-center gap-0.5">
             {/* bg empty here */}
-            <div className="h-1.5 w-1.5 border border-(--saffron) rounded-full bg-()"></div>
-            <p className="text-[7px] font-Inter weight-300">2.Verification</p>
-          </span>
-          {/* bg empty here */}
-          <div className="h-1 w-10 bg-() rounded-full border-[0.1px] border-(--forest)"></div>
 
-          <span className="level3 flex nowrap shrink-0 justify-center items-center gap-0.5">
+            <div className="h-1 w-10 bg-() rounded-full border-[0.1px] border-(--forest)"></div>
+            <span className="level2 flex nowrap shrink-0 justify-center items-center gap-0.5">
+              {/* bg empty here */}
+              <div className="h-1.5 w-1.5 border border-(--saffron) rounded-full bg-()"></div>
+              <p className="text-[7px] font-Inter weight-300">2.Verification</p>
+            </span>
             {/* bg empty here */}
-            <div className="h-1.5 w-1.5 border border-yellow-500 rounded-full bg-()"></div>
-            <p className="text-[7px] font-Inter weight-300">3.Verified</p>
-          </span>
-        </section>
+            <div className="h-1 w-10 bg-() rounded-full border-[0.1px] border-(--forest)"></div>
+
+            <span className="level3 flex nowrap shrink-0 justify-center items-center gap-0.5">
+              {/* bg empty here */}
+              <div className="h-1.5 w-1.5 border border-yellow-500 rounded-full bg-()"></div>
+              <p className="text-[7px] font-Inter weight-300">3.Verified</p>
+            </span>
+          </section>
+        ) : null}
         <section id="form">
           <form
             action="submit"
             className="w-full min-h-10 bg-(--page) flex flex-col justify-center items-center nowrap gap-4 mt-5"
             onSubmit={(Sub_event) => {
               Sub_event.preventDefault();
-              // setFormData({})
             }}
           >
             <h1
               id="Title"
               className="text-lg text-(--forest) font-fraunces weight-500 text-shadow-lg"
             >
-              Create Account
+              {isLoginMode ? "Login Account" : "Create Account"}
             </h1>
             {/* name */}
-            <input
-              type="text"
-              value={user}
-              className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
-              id="Name"
-              placeholder="Enter your name"
-              required
-              onChange={(e) => {
-                setUser(e.target.value);
-              }}
-            />
+            {!isLoginMode ? (
+              <input
+                type="text"
+                name="username"
+                className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
+                id="Name"
+                placeholder="Enter your name"
+                required
+                onChange={(e) => {
+                  makeData(e);
+                }}
+              />
+            ) : null}
 
             {/* phone number */}
-            <input
-              value={phone}
-              type="text"
-              className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
-              id="phoneNo"
-              placeholder="Enter your phone number"
-              required
-              onChange={(e) => {
-                setPhone(e.target.value);
-              }}
-            />
-
+            {!isLoginMode ? (
+              <input
+                name="PhoneNumber"
+                type="number"
+                className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
+                id="phoneNo"
+                placeholder="Enter your phone number"
+                required
+                onChange={(e) => {
+                  makeData(e);
+                }}
+              />
+            ) : null}
             {/* email */}
+
             <input
-              value={eMail}
+              name="email"
               type="text"
               className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
               id="email"
-              placeholder="Enter you email"
+              placeholder="Enter your Email"
               required
               onChange={(e) => {
-                setEmail(e.target.value);
+                makeData(e);
               }}
             />
 
             {/* password */}
             <input
-              value={pass}
+              name="password"
               type="text"
               className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
               id="Password"
-              placeholder="Think something strong as password"
+              placeholder="Enter your Password"
               required
               onChange={(e) => {
-                setPass(e.target.value);
+                makeData(e);
               }}
             />
+            {isLoginMode ? (
+              <div className="w-[90%] max-w-145 font-inter pb-1 pt-1 pr-1 pl-1 text-[11px] weight-500 text-(--forest) tracking-wide">
+                <p className="w-max pt-1 pb-1 pr-2 pl-2 border border-(--forest) rounded-[3px]" onClick={() => {
+                  // call api for account recovery page
+                  alert("gateway to account recovery page")
+                }}> forgot Email?</p>
+              </div>
+            ) : (
+               <div className="w-[90%] max-w-145 font-inter pb-1 pt-1 pr-1 pl-1 text-[11px] weight-500 text-(--forest) tracking-wide">
+                <p className="w-max pt-1 pb-1 pr-2 pl-2 border border-(--forest) rounded-[3px]" onClick={() => {
+                  setIsLoginMode((prev) => (!prev))
+                }}>Already have account?</p>
+              </div>
+            )}
             {/* submit button */}
             <button
               type="submit"
               className="w-[90%] max-w-145 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--saffron) rounded-full text-(--cream-light) weight-600"
               onClick={() => {
-                reisterORlogin(user, eMail, pass, phone);
-              }}
-            >
-              Continue
-            </button>
-          </form>
-        </section>
-      </div>
-
-      {/* login boox starts here */}
-
-      <div
-        id="Login"
-        className={`h-full w-full ${isLoginMode ? "opacity-100 flex justify-center items-center flex-col" : "opacity-0 hidden"}`}
-      >
-        <section id="Login-form">
-          <form
-            action="submit"
-            className="w-full min-h-10 bg-(--page) flex flex-col justify-center items-center nowrap gap-4 mt-5"
-            onSubmit={(Sub_event) => {
-              Sub_event.preventDefault();
-              // setFormData({})
-            }}
-          >
-            <h1
-              id="Title"
-              className="text-lg text-(--forest) font-fraunces weight-500 text-shadow-lg"
-            >
-              Login Account
-            </h1>
-            {/* name */}
-            <input
-              value={user}
-              type="text"
-              className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
-              id="Name"
-              placeholder="Enter your Username"
-              onChange={(e) => {
-                setUser(e.target.value);
-              }}
-            />
-            {/* email */}
-            <input
-              value={eMail}
-              type="text"
-              className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
-              id="email"
-              placeholder="Enter you email"
-              onChange={(e) => {
-                setEmail(e.target.value);
-              }}
-            />
-            {/* password */}
-            <input
-              value={pass}
-              type="text"
-              className="text-sm w-[90%] max-w-145 text-(--forest) weight-300 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--input-bg) border border-(--input-border) rounded-lg placeholder-(--placeholder) focus:outline-none"
-              id="Password"
-              placeholder="Enter the password"
-              required
-              onChange={(e) => {
-                setPass(e.target.value);
-              }}
-            />
-            {/* submit button */}
-            <button
-              type="submit"
-              className="w-[90%] max-w-145 font-Inter pb-3 pt-3 pr-5 pl-5 bg-(--saffron) rounded-full text-(--cream-light) weight-600"
-              onClick={() => {
-                reisterORlogin(user, eMail, pass);
+                formData ? Isloading(true) : null;
               }}
             >
               Continue
